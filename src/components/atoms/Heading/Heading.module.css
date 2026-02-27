@@ -1,0 +1,45 @@
+.heading {
+    font-family: var(--font-display);
+    line-height: var(--lh-tight);
+    font-weight: var(--fw-bold);
+}
+
+/* ---- Sizes ---- */
+.size_sm {
+    font-size: var(--fs-xl);
+}
+
+.size_md {
+    font-size: var(--fs-2xl);
+}
+
+.size_lg {
+    font-size: var(--fs-3xl);
+}
+
+.size_xl {
+    font-size: var(--fs-4xl);
+}
+
+.size_hero {
+    font-size: clamp(var(--fs-3xl), 5vw, var(--fs-6xl));
+    font-weight: var(--fw-extrabold);
+    line-height: 1.05;
+}
+
+/* ---- Colors ---- */
+.color_primary {
+    color: var(--color-primary);
+}
+
+.color_light {
+    color: var(--color-light);
+}
+
+.color_accent {
+    color: var(--color-accent);
+}
+
+.color_white {
+    color: var(--color-white);
+}

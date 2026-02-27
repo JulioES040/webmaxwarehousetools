@@ -1,0 +1,117 @@
+.navItem {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    width: 100%;
+    padding: var(--space-3) var(--space-4);
+    border: none;
+    background: transparent;
+    border-radius: var(--radius-lg);
+    cursor: pointer;
+    transition: all var(--transition-base);
+    position: relative;
+    font-family: var(--font-primary);
+    color: var(--color-secondary);
+    text-align: left;
+}
+
+.navItem:hover {
+    background: var(--nav-hover-bg);
+    color: var(--color-primary);
+}
+
+.navItem.active {
+    background: linear-gradient(135deg, var(--nav-active-bg), var(--nav-active-bg2));
+    color: var(--color-primary);
+}
+
+.navItem.active::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 3px;
+    height: 60%;
+    background: linear-gradient(180deg, var(--color-accent), var(--color-accent-dark));
+    border-radius: 0 var(--radius-full) var(--radius-full) 0;
+}
+
+.iconWrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+}
+
+.iconWrapper svg {
+    width: 20px;
+    height: 20px;
+    stroke-width: 1.8;
+}
+
+.activeIndicator {
+    position: absolute;
+    inset: -4px;
+    border-radius: var(--radius-md);
+    background: rgba(250, 185, 91, 0.1);
+    animation: scaleIn 0.3s ease;
+}
+
+.label {
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-medium);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex: 1;
+}
+
+.active .label {
+    font-weight: var(--fw-semibold);
+    color: var(--color-primary);
+}
+
+.badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 var(--space-2);
+    border-radius: var(--radius-full);
+    background: linear-gradient(135deg, var(--color-accent), var(--color-accent-dark));
+    color: var(--color-primary-dark);
+    font-size: 11px;
+    font-weight: var(--fw-bold);
+    line-height: 1;
+}
+
+/* ---- Collapsed State ---- */
+.collapsed {
+    justify-content: center;
+    padding: var(--space-3);
+}
+
+.collapsed::before {
+    display: none;
+}
+
+.collapsed.active {
+    background: rgba(250, 185, 91, 0.12);
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}

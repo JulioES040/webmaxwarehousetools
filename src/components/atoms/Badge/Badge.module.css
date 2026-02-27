@@ -1,0 +1,37 @@
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-5);
+    font-family: var(--font-primary);
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-semibold);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border-radius: var(--radius-full);
+    white-space: nowrap;
+}
+
+.accent {
+    background: rgba(250, 185, 91, 0.15);
+    color: var(--color-accent);
+    border: 1px solid rgba(250, 185, 91, 0.3);
+}
+
+.primary {
+    background: rgba(26, 50, 99, 0.1);
+    color: var(--color-primary);
+    border: 1px solid rgba(26, 50, 99, 0.2);
+}
+
+.secondary {
+    background: rgba(84, 119, 146, 0.1);
+    color: var(--color-secondary);
+    border: 1px solid rgba(84, 119, 146, 0.2);
+}
+
+.light {
+    background: rgba(232, 226, 219, 0.15);
+    color: var(--color-light);
+    border: 1px solid rgba(232, 226, 219, 0.25);
+}

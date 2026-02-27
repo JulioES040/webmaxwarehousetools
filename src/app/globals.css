@@ -1,0 +1,353 @@
+/* ========================================
+   DESIGN SYSTEM - CSS VARIABLES & GLOBALS
+   Palette:
+     Primary:   #1A3263 (Navy)
+     Secondary: #547792 (Steel Blue)
+     Accent:    #FAB95B (Golden Amber)
+     Light:     #E8E2DB (Warm Beige)
+   ======================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  /* ---- Color Palette ---- */
+  --color-primary: #1A3263;
+  --color-primary-light: #243d75;
+  --color-primary-dark: #111f3f;
+  --color-secondary: #547792;
+  --color-secondary-light: #6a8da8;
+  --color-secondary-dark: #3f5a6e;
+  --color-accent: #FAB95B;
+  --color-accent-light: #fbc97a;
+  --color-accent-dark: #e9a23d;
+  --color-light: #E8E2DB;
+  --color-light-warm: #f2ede8;
+  --color-white: #ffffff;
+  --color-dark: #0d1526;
+  --color-text-primary: #1A3263;
+  --color-text-secondary: #547792;
+  --color-text-light: #E8E2DB;
+  --color-text-on-dark: #f2ede8;
+
+  /* ---- Typography ---- */
+  --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-base: 1rem;
+  --fs-md: 1.125rem;
+  --fs-lg: 1.25rem;
+  --fs-xl: 1.5rem;
+  --fs-2xl: 2rem;
+  --fs-3xl: 2.5rem;
+  --fs-4xl: 3rem;
+  --fs-5xl: 3.75rem;
+  --fs-6xl: 4.5rem;
+
+  --fw-light: 300;
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  --fw-extrabold: 800;
+  --fw-black: 900;
+
+  --lh-tight: 1.1;
+  --lh-snug: 1.25;
+  --lh-normal: 1.5;
+  --lh-relaxed: 1.75;
+
+  /* ---- Spacing ---- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  --space-32: 8rem;
+
+  /* ---- Border Radius ---- */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+  --radius-full: 9999px;
+
+  /* ---- Shadows ---- */
+  --shadow-sm: 0 1px 2px rgba(26, 50, 99, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(26, 50, 99, 0.08), 0 2px 4px -2px rgba(26, 50, 99, 0.05);
+  --shadow-lg: 0 10px 15px -3px rgba(26, 50, 99, 0.1), 0 4px 6px -4px rgba(26, 50, 99, 0.05);
+  --shadow-xl: 0 20px 25px -5px rgba(26, 50, 99, 0.1), 0 8px 10px -6px rgba(26, 50, 99, 0.04);
+  --shadow-2xl: 0 25px 50px -12px rgba(26, 50, 99, 0.25);
+  --shadow-glow-accent: 0 0 30px rgba(250, 185, 91, 0.3);
+
+  /* ---- Transitions ---- */
+  --transition-fast: 150ms ease;
+  --transition-base: 250ms ease;
+  --transition-slow: 400ms ease;
+  --transition-spring: 500ms cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* ---- Sidebar Glass (light) ---- */
+  --glass-bg: rgba(255, 255, 255, 0.75);
+  --glass-border: rgba(255, 255, 255, 0.6);
+  --glass-shadow: rgba(26, 50, 99, 0.08);
+  --glass-inset: rgba(255, 255, 255, 0.8);
+
+  /* ---- Nav colors ---- */
+  --nav-hover-bg: rgba(84, 119, 146, 0.08);
+  --nav-active-bg: rgba(250, 185, 91, 0.12);
+  --nav-active-bg2: rgba(250, 185, 91, 0.06);
+  --nav-group-label: rgba(84, 119, 146, 0.5);
+  --divider-color: rgba(84, 119, 146, 0.15);
+
+  /* ---- Content area ---- */
+  --content-bg-1: #e8e2db;
+  --content-bg-2: #f2ede8;
+  --content-bg-3: #dde5ed;
+  --content-bg-4: #e0e8f0;
+  --content-icon-bg: rgba(255, 255, 255, 0.6);
+  --content-icon-border: rgba(255, 255, 255, 0.8);
+  --content-icon-shadow: rgba(26, 50, 99, 0.06);
+
+  /* ---- Collapse button ---- */
+  --collapse-bg: rgba(255, 255, 255, 0.8);
+  --collapse-border: rgba(84, 119, 146, 0.15);
+
+  /* ---- Dark mode toggle bg ---- */
+  --darkmode-row-bg: rgba(84, 119, 146, 0.06);
+  --darkmode-row-hover: rgba(84, 119, 146, 0.1);
+}
+
+/* ========================================
+   DARK MODE OVERRIDES
+   ======================================== */
+[data-theme="dark"] {
+  --color-primary: #a8c4e0;
+  --color-primary-light: #c0d8f0;
+  --color-primary-dark: #0b1120;
+  --color-secondary: #8aabc4;
+  --color-secondary-light: #a0c0d8;
+  --color-secondary-dark: #4a6a80;
+  --color-accent: #FAB95B;
+  --color-accent-light: #fbc97a;
+  --color-accent-dark: #e9a23d;
+  --color-light: #1a2236;
+  --color-light-warm: #0f1724;
+  --color-white: #e8e2db;
+  --color-dark: #f2ede8;
+  --color-text-primary: #e0dcd6;
+  --color-text-secondary: #8aabc4;
+  --color-text-light: #1a2236;
+  --color-text-on-dark: #0f1724;
+
+  --glass-bg: rgba(15, 23, 36, 0.85);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-shadow: rgba(0, 0, 0, 0.3);
+  --glass-inset: rgba(255, 255, 255, 0.04);
+
+  --nav-hover-bg: rgba(138, 171, 196, 0.1);
+  --nav-active-bg: rgba(250, 185, 91, 0.15);
+  --nav-active-bg2: rgba(250, 185, 91, 0.08);
+  --nav-group-label: rgba(138, 171, 196, 0.5);
+  --divider-color: rgba(138, 171, 196, 0.1);
+
+  --content-bg-1: #0b1120;
+  --content-bg-2: #0f1724;
+  --content-bg-3: #111d2e;
+  --content-bg-4: #142236;
+  --content-icon-bg: rgba(15, 23, 36, 0.7);
+  --content-icon-border: rgba(255, 255, 255, 0.1);
+  --content-icon-shadow: rgba(0, 0, 0, 0.2);
+
+  --collapse-bg: rgba(15, 23, 36, 0.8);
+  --collapse-border: rgba(255, 255, 255, 0.08);
+
+  --darkmode-row-bg: rgba(138, 171, 196, 0.08);
+  --darkmode-row-hover: rgba(138, 171, 196, 0.14);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -2px rgba(0, 0, 0, 0.2);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -4px rgba(0, 0, 0, 0.2);
+}
+
+/* ---- CSS Reset ---- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-primary);
+  font-size: var(--fs-base);
+  line-height: var(--lh-normal);
+  color: var(--color-text-primary);
+  background-color: var(--color-light-warm);
+  overflow-x: hidden;
+  transition: background-color var(--transition-slow), color var(--transition-slow);
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  overflow-wrap: break-word;
+  font-family: var(--font-display);
+}
+
+/* ---- Utility Classes ---- */
+.container {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: var(--space-6);
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding-inline: var(--space-8);
+  }
+}
+
+@media (min-width: 1024px) {
+  .container {
+    padding-inline: var(--space-12);
+  }
+}
+
+/* ---- Animations ---- */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes pulse-glow {
+
+  0%,
+  100% {
+    box-shadow: 0 0 20px rgba(250, 185, 91, 0.2);
+  }
+
+  50% {
+    box-shadow: 0 0 40px rgba(250, 185, 91, 0.4);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes rotate-slow {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}

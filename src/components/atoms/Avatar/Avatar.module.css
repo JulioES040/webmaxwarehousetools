@@ -1,0 +1,72 @@
+.avatar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--color-secondary), var(--color-primary));
+    overflow: visible;
+    flex-shrink: 0;
+}
+
+.image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.initials {
+    font-family: var(--font-primary);
+    font-weight: var(--fw-bold);
+    color: var(--color-white);
+    letter-spacing: 0.05em;
+    user-select: none;
+}
+
+.statusDot {
+    position: absolute;
+    bottom: 2px;
+    right: 2px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #28c840;
+    border: 2px solid var(--glass-bg);
+    box-shadow: 0 0 8px rgba(40, 200, 64, 0.5);
+}
+
+/* ---- Sizes ---- */
+.sm {
+    width: 36px;
+    height: 36px;
+}
+
+.sm .initials {
+    font-size: var(--fs-xs);
+}
+
+.sm .statusDot {
+    width: 8px;
+    height: 8px;
+    bottom: 0;
+    right: 0;
+}
+
+.md {
+    width: 48px;
+    height: 48px;
+}
+
+.md .initials {
+    font-size: var(--fs-sm);
+}
+
+.lg {
+    width: 64px;
+    height: 64px;
+}
+
+.lg .initials {
+    font-size: var(--fs-lg);
+}

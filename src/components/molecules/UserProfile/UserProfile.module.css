@@ -1,0 +1,33 @@
+.profile {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-4) var(--space-4);
+    border-bottom: 1px solid var(--divider-color);
+    margin-bottom: var(--space-2);
+}
+
+.collapsed {
+    justify-content: center;
+    padding: var(--space-4) var(--space-2);
+}
+
+.info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.name {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: var(--lh-snug) !important;
+}
+
+.role {
+    font-size: var(--fs-xs) !important;
+    opacity: 0.7;
+    line-height: var(--lh-snug) !important;
+}

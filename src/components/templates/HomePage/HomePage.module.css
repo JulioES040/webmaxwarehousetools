@@ -1,0 +1,145 @@
+.layout {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background: linear-gradient(135deg,
+            var(--content-bg-1) 0%,
+            var(--content-bg-2) 30%,
+            var(--content-bg-3) 60%,
+            var(--content-bg-4) 100%);
+    transition: background var(--transition-slow);
+}
+
+.mainContent {
+    flex: 1;
+    margin-left: 272px;
+    margin-top: 56px;
+    padding: var(--space-8);
+    transition: margin-left var(--transition-slow);
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+/* When sidebar is collapsed */
+.sidebarCollapsed .mainContent {
+    margin-left: 82px;
+}
+
+/* Navbar collapsed offset */
+.navbarCollapsed {
+    left: 82px !important;
+}
+
+/* ---- Dashboard Content ---- */
+.dashboardContent {
+    width: 100%;
+    max-width: 900px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    animation: fadeIn 0.4s ease;
+}
+
+.welcomeSection {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.welcomeTitle {
+    font-family: var(--font-display);
+    font-size: var(--fs-3xl);
+    font-weight: var(--fw-bold);
+    color: var(--color-text-primary);
+    transition: color var(--transition-slow);
+}
+
+.welcomeSubtitle {
+    font-family: var(--font-primary);
+    font-size: var(--fs-md);
+    color: var(--color-text-secondary);
+    transition: color var(--transition-slow);
+}
+
+/* ---- Tool Grid ---- */
+.toolGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: var(--space-5);
+}
+
+/* ---- Placeholder for other nav sections ---- */
+.contentPlaceholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: calc(100vh - 120px);
+}
+
+.activeSection {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-4);
+    text-align: center;
+    animation: fadeIn 0.4s ease;
+}
+
+.sectionIcon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 80px;
+    height: 80px;
+    border-radius: var(--radius-2xl);
+    background: var(--content-icon-bg);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--content-icon-border);
+    box-shadow: 0 8px 32px var(--content-icon-shadow);
+    color: var(--color-primary);
+    transition: background var(--transition-slow),
+        border-color var(--transition-slow),
+        color var(--transition-slow);
+}
+
+.sectionIcon svg {
+    width: 36px;
+    height: 36px;
+}
+
+.sectionTitle {
+    font-family: var(--font-display);
+    font-size: var(--fs-3xl);
+    font-weight: var(--fw-bold);
+    color: var(--color-primary);
+    transition: color var(--transition-slow);
+}
+
+.sectionDescription {
+    font-family: var(--font-primary);
+    font-size: var(--fs-md);
+    color: var(--color-secondary);
+    opacity: 0.7;
+    transition: color var(--transition-slow);
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 768px) {
+    .mainContent {
+        margin-left: 82px;
+        padding: var(--space-4);
+    }
+}

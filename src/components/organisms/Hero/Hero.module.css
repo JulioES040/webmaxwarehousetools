@@ -1,0 +1,492 @@
+/* ========================================
+   HERO ORGANISM STYLES
+   ======================================== */
+
+.hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    background: linear-gradient(160deg,
+            var(--color-primary-dark) 0%,
+            var(--color-primary) 35%,
+            var(--color-secondary-dark) 70%,
+            var(--color-secondary) 100%);
+    overflow: hidden;
+    padding: var(--space-20) 0 var(--space-32);
+}
+
+/* ---- Background Decorations ---- */
+.bgPattern {
+    position: absolute;
+    inset: 0;
+    background-image:
+        radial-gradient(circle at 20% 50%, rgba(250, 185, 91, 0.05) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(84, 119, 146, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 60% 80%, rgba(26, 50, 99, 0.1) 0%, transparent 40%);
+    pointer-events: none;
+}
+
+.gridOverlay {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, black 30%, transparent 70%);
+    -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, black 30%, transparent 70%);
+}
+
+/* ---- Glow Orb Positions ---- */
+.orbTopRight {
+    top: -100px;
+    right: -100px;
+    animation-delay: 0s;
+}
+
+.orbBottomLeft {
+    bottom: -80px;
+    left: -60px;
+    animation-delay: 3s;
+}
+
+.orbCenter {
+    top: 40%;
+    left: 45%;
+    animation-delay: 5s;
+}
+
+/* ---- Container ---- */
+.container {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-16);
+    align-items: center;
+}
+
+/* ---- Content (Left) ---- */
+.content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+}
+
+.badgeWrapper {
+    animation: fadeInUp 0.6s ease both;
+    animation-delay: 0.1s;
+}
+
+.badgeDot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--color-accent);
+    animation: pulse-glow 2s ease-in-out infinite;
+    box-shadow: 0 0 8px rgba(250, 185, 91, 0.6);
+}
+
+.headingGroup {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    animation: fadeInUp 0.6s ease both;
+    animation-delay: 0.25s;
+}
+
+.highlight {
+    background: linear-gradient(135deg, var(--color-accent), var(--color-accent-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    position: relative;
+}
+
+.highlight::after {
+    content: '';
+    position: absolute;
+    bottom: 2px;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, var(--color-accent), transparent);
+    border-radius: var(--radius-full);
+    opacity: 0.4;
+}
+
+.subtitle {
+    max-width: 500px;
+}
+
+.description {
+    max-width: 520px;
+    animation: fadeInUp 0.6s ease both;
+    animation-delay: 0.4s;
+}
+
+.ctaWrapper {
+    animation: fadeInUp 0.6s ease both;
+    animation-delay: 0.55s;
+}
+
+/* ---- Stats Bar ---- */
+.statsBar {
+    display: flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: var(--radius-xl);
+    padding: var(--space-2) var(--space-4);
+    animation: fadeInUp 0.6s ease both;
+    animation-delay: 0.7s;
+    max-width: fit-content;
+}
+
+/* ---- Visual (Right side) ---- */
+.visual {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: fadeInRight 0.8s ease both;
+    animation-delay: 0.4s;
+}
+
+.visualCard {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    border-radius: var(--radius-2xl);
+    overflow: hidden;
+    background: rgba(13, 21, 38, 0.7);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow:
+        0 32px 64px rgba(0, 0, 0, 0.3),
+        0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+    transition: transform var(--transition-slow);
+}
+
+.visualCard:hover {
+    transform: translateY(-4px) scale(1.01);
+}
+
+.cardGlow {
+    position: absolute;
+    top: -2px;
+    left: 20%;
+    right: 20%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--color-accent), transparent);
+    border-radius: var(--radius-full);
+}
+
+.cardContent {
+    padding: var(--space-6) var(--space-8);
+}
+
+.cardDots {
+    display: flex;
+    gap: var(--space-2);
+    margin-bottom: var(--space-6);
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    opacity: 0.8;
+}
+
+.cardLines {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    margin-bottom: var(--space-6);
+}
+
+.codeLine {
+    font-family: 'Fira Code', 'Cascadia Code', 'JetBrains Mono', 'Consolas', monospace;
+    font-size: var(--fs-sm);
+    line-height: 1.6;
+    padding-left: var(--space-4);
+    border-left: 2px solid rgba(250, 185, 91, 0.15);
+    transition: border-color var(--transition-base);
+}
+
+.codeLine:hover {
+    border-left-color: var(--color-accent);
+}
+
+.codeKeyword {
+    color: #c792ea;
+}
+
+.codeVar {
+    color: var(--color-accent-light);
+}
+
+.codeOp {
+    color: rgba(232, 226, 219, 0.5);
+}
+
+.codeFunc {
+    color: #82aaff;
+}
+
+.codeParen {
+    color: rgba(232, 226, 219, 0.4);
+}
+
+.codeString {
+    color: #c3e88d;
+}
+
+.cardOutput {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    background: rgba(250, 185, 91, 0.08);
+    border: 1px solid rgba(250, 185, 91, 0.15);
+    border-radius: var(--radius-md);
+}
+
+.outputPrefix {
+    color: var(--color-accent);
+    font-weight: var(--fw-bold);
+    font-size: var(--fs-md);
+}
+
+.outputText {
+    color: rgba(232, 226, 219, 0.8);
+    font-family: 'Fira Code', monospace;
+    font-size: var(--fs-sm);
+}
+
+/* ---- Floating Badges ---- */
+.floatingBadge1,
+.floatingBadge2 {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-5);
+    background: rgba(255, 255, 255, 0.07);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-lg);
+    z-index: 3;
+}
+
+.floatingBadge1 {
+    top: 10%;
+    right: -20px;
+    animation: float 6s ease-in-out infinite;
+    animation-delay: 1s;
+}
+
+.floatingBadge2 {
+    bottom: 15%;
+    left: -30px;
+    animation: float 6s ease-in-out infinite;
+    animation-delay: 3s;
+}
+
+.floatIcon,
+.floatIcon2 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-lg);
+}
+
+.floatIcon {
+    background: linear-gradient(135deg, var(--color-accent), var(--color-accent-dark));
+    color: var(--color-primary-dark);
+}
+
+.floatIcon2 {
+    background: linear-gradient(135deg, var(--color-secondary-light), var(--color-secondary));
+    color: var(--color-white);
+}
+
+.floatInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.floatLabel {
+    font-size: var(--fs-xs);
+    color: rgba(232, 226, 219, 0.6);
+    font-weight: var(--fw-medium);
+}
+
+.floatValue {
+    font-size: var(--fs-sm);
+    color: var(--color-accent);
+    font-weight: var(--fw-bold);
+}
+
+/* ---- Wave Divider ---- */
+.waveDivider {
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    right: 0;
+    z-index: 3;
+    line-height: 0;
+}
+
+.waveSvg {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+
+@media (max-width: 1024px) {
+    .container {
+        grid-template-columns: 1fr;
+        gap: var(--space-12);
+    }
+
+    .content {
+        text-align: center;
+        align-items: center;
+    }
+
+    .subtitle,
+    .description {
+        max-width: 600px;
+        margin-inline: auto;
+    }
+
+    .visual {
+        order: -1;
+    }
+
+    .visualCard {
+        max-width: 420px;
+    }
+
+    .floatingBadge1 {
+        right: 0;
+    }
+
+    .floatingBadge2 {
+        left: 0;
+    }
+
+    .statsBar {
+        max-width: 100%;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero {
+        padding: var(--space-16) 0 var(--space-24);
+        min-height: auto;
+    }
+
+    .container {
+        gap: var(--space-10);
+    }
+
+    .content {
+        gap: var(--space-6);
+    }
+
+    .visualCard {
+        max-width: 100%;
+    }
+
+    .cardContent {
+        padding: var(--space-4) var(--space-5);
+    }
+
+    .floatingBadge1,
+    .floatingBadge2 {
+        display: none;
+    }
+
+    .statsBar {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero {
+        padding: var(--space-12) 0 var(--space-20);
+    }
+
+    .codeLine {
+        font-size: var(--fs-xs);
+    }
+}
+
+/* ---- Animations (referenced from globals) ---- */
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInRight {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes pulse-glow {
+
+    0%,
+    100% {
+        box-shadow: 0 0 8px rgba(250, 185, 91, 0.6);
+    }
+
+    50% {
+        box-shadow: 0 0 20px rgba(250, 185, 91, 0.9);
+    }
+}
